@@ -1,0 +1,17 @@
+# Environment variables
+.env
+.env.*
+
+# Claude local settings
+.claude/settings.local.json
+
+# Java
+*.class
+target/
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log

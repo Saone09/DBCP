@@ -1,0 +1,63 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: banking-ledger
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/banking
+    username: banking_user
+    password: banking_pass
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        use_sql_comments: true
+    show-sql: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: "0"
+    schemas: public
+    user: banking_user
+    password: banking_pass
+    locations: classpath:db/migration
+    baseline-remy: false
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: banking-ledger-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+keycloak:
+  auth-server-url: http://localhost:8080/realms/banking
+  realm: banking
+  resource: banking-ledger
+  enable-basic-auth: true
+  use-resource-role-mappings: true
+  principal-attribute: preferred_username
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: alpha
+    tagsSorter: alpha
